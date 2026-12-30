@@ -42,9 +42,9 @@ This is the wood we picture when we think of a yacht. Teak's natural oils help i
 
 ## 2. Synthetic teak: the yacht look with less work
 
-![Brown teak-look flooring with dark lines beside a curved sofa with courtesy lights](/blog/piso-de-barco-visual-de-teca.webp)
+![Synthetic teak deck with light planks and dark seams](/blog/piso-de-barco-teca-sintetica.webp)
 
-*Teak-look flooring: dark lines on a smooth, even surface.*
+*Synthetic teak with light planks and dark seams. Photo: [Durateakpeter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dura_sample.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped.*
 
 These are planks or panels, usually made of PVC, that imitate the pattern and seams of teak.
 
@@ -55,6 +55,10 @@ These are planks or panels, usually made of PVC, that imitate the pattern and se
 **Where it works best:** cockpit, stern and bow, for anyone who wants the classic look without the upkeep.
 
 ## 3. Marine EVA foam: comfort for bare feet
+
+![Brown marine EVA foam flooring with dark lines, beside a curved sofa with courtesy lights](/blog/piso-de-barco-eva-fino.webp)
+
+*A thinner type of marine EVA foam, with dark lines that resemble teak.*
 
 ![Motorboat steps with flooring in custom-cut panels and grooves that resemble wood planks](/blog/piso-de-barco-placas.webp)
 
@@ -141,4 +145,4 @@ It depends on the area, the material and the condition of the base underneath. T
 
 Every boat holds stories: the children's first dive, the long lunch with friends, the quiet at the end of the afternoon. The floor is there in all of them, and it deserves to be chosen with care. If you are thinking about renewing yours, we would love to hear your story. [Message A·MAR on WhatsApp](https://wa.me/5547999334564) and tell us how you enjoy your boat. We start there, with no rush, and work out together what makes sense for you.
 
-*Photos: Jessica Zancanella. The carpet photo is published with the boat owner's permission. The others were taken at the Marina Itajaí Boat Show 2026, on boats shown as examples that are not A·MAR projects.*
+*Photos: Jessica Zancanella, except the synthetic teak one, credited in its caption. The carpet photo is published with the boat owner's permission. The others were taken at the Marina Itajaí Boat Show 2026, on boats shown as examples that are not A·MAR projects.*

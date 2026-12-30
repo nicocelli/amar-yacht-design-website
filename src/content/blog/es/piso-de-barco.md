@@ -42,9 +42,9 @@ Es la madera que imaginamos cuando pensamos en un yate. Los aceites naturales de
 
 ## 2. Teca sintética: el aspecto de yate con menos trabajo
 
-![Suelo marrón con líneas oscuras y aspecto de teca, junto a un sofá curvo con luces de cortesía](/blog/piso-de-barco-visual-de-teca.webp)
+![Cubierta de teca sintética con listones claros y juntas oscuras](/blog/piso-de-barco-teca-sintetica.webp)
 
-*Suelo con aspecto de teca: líneas oscuras sobre una superficie lisa y uniforme.*
+*Teca sintética con listones claros y juntas oscuras. Foto: [Durateakpeter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dura_sample.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), recortada.*
 
 Son listones o paneles, por lo general de PVC, que imitan el dibujo y las juntas de la teca.
 
@@ -55,6 +55,10 @@ Son listones o paneles, por lo general de PVC, que imitan el dibujo y las juntas
 **Dónde funciona mejor:** bañera, popa y proa, para quien quiere el aspecto clásico sin la rutina de cuidados.
 
 ## 3. EVA náutico: comodidad para el pie descalzo
+
+![Suelo de EVA náutico marrón con líneas oscuras, junto a un sofá curvo con luces de cortesía](/blog/piso-de-barco-eva-fino.webp)
+
+*EVA náutico de un tipo más fino, con líneas oscuras que recuerdan a la teca.*
 
 ![Escalones de una lancha con suelo en placas cortadas a medida y ranuras que recuerdan a listones de madera](/blog/piso-de-barco-placas.webp)
 
@@ -141,4 +145,4 @@ Depende de la superficie, del material y del estado de la base que está debajo.
 
 Cada barco guarda historias: el primer chapuzón de los niños, la comida larga con los amigos, el silencio del final de la tarde. El suelo está presente en todas ellas, y merece elegirse con cariño. Si estás pensando en renovar el tuyo, nos encantará conocer tu historia. [Escribe a A·MAR por WhatsApp](https://wa.me/5547999334564) y cuéntanos cómo vives tu barco. Empezamos por ahí, sin prisa, y pensamos juntos en lo que tiene sentido para ti.
 
-*Fotos: Jessica Zancanella. La de la moqueta se publica con autorización del dueño del barco. Las demás se hicieron en el Marina Itajaí Boat Show 2026, en embarcaciones que aparecen como ejemplo y no son proyectos de A·MAR.*
+*Fotos: Jessica Zancanella, salvo la de la teca sintética, acreditada en su pie de foto. La de la moqueta se publica con autorización del dueño del barco. Las demás se hicieron en el Marina Itajaí Boat Show 2026, en embarcaciones que aparecen como ejemplo y no son proyectos de A·MAR.*

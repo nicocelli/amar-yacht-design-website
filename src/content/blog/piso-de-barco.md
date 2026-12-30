@@ -41,9 +41,9 @@ Antes de escolher pela aparência, vale olhar para cinco pontos:
 
 ## 2. Teca sintética: o visual de iate com menos trabalho
 
-![Piso marrom com linhas escuras e visual de teca, ao lado de um sofá curvo com luzes de cortesia](/blog/piso-de-barco-visual-de-teca.webp)
+![Deck de teca sintética com réguas claras e juntas escuras](/blog/piso-de-barco-teca-sintetica.webp)
 
-*Piso com visual de teca: linhas escuras sobre uma superfície lisa e uniforme.*
+*Teca sintética com réguas claras e juntas escuras. Foto: [Durateakpeter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dura_sample.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), recortada.*
 
 São réguas ou painéis, em geral de PVC, que imitam o desenho e as juntas da teca.
 
@@ -54,6 +54,10 @@ São réguas ou painéis, em geral de PVC, que imitam o desenho e as juntas da t
 **Onde funciona melhor:** cockpit, popa e proa, para quem quer o visual clássico sem a rotina de cuidado.
 
 ## 3. EVA náutico: conforto para o pé descalço
+
+![Piso de EVA náutico marrom com linhas escuras, ao lado de um sofá curvo com luzes de cortesia](/blog/piso-de-barco-eva-fino.webp)
+
+*EVA náutico de um tipo mais fino, com linhas escuras que lembram a teca.*
 
 ![Degraus de lancha com piso em placas recortadas sob medida e ranhuras que lembram réguas de madeira](/blog/piso-de-barco-placas.webp)
 
@@ -140,4 +144,4 @@ Depende da área, do material e do estado da base que está embaixo. O caminho �
 
 Cada barco guarda histórias: o primeiro mergulho das crianças, o almoço demorado com os amigos, o silêncio do fim de tarde. O piso está ali em todas elas, e merece ser escolhido com carinho. Se você está pensando em renovar o seu, vamos adorar conhecer a sua história. [Chame a A·MAR no WhatsApp](https://wa.me/5547999334564) e conte como você vive o seu barco. A gente começa por aí, sem pressa, e pensa junto no que faz sentido para você.
 
-*Fotos: Jessica Zancanella. A do carpete foi publicada com autorização do dono do barco. As demais foram feitas no Marina Itajaí Boat Show 2026, em embarcações que aparecem como exemplo e não são projetos da A·MAR.*
+*Fotos: Jessica Zancanella, exceto a da teca sintética, creditada na legenda. A do carpete foi publicada com autorização do dono do barco. As demais foram feitas no Marina Itajaí Boat Show 2026, em embarcações que aparecem como exemplo e não são projetos da A·MAR.*

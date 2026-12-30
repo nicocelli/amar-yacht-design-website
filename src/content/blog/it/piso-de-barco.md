@@ -42,9 +42,9 @@ Prima di scegliere in base all'aspetto, conviene considerare cinque punti:
 
 ## 2. Teak sintetico: l'aspetto da yacht con meno lavoro
 
-![Pavimento marrone effetto teak con linee scure, accanto a un divano curvo con luci di cortesia](/blog/piso-de-barco-visual-de-teca.webp)
+![Ponte in teak sintetico con doghe chiare e fughe scure](/blog/piso-de-barco-teca-sintetica.webp)
 
-*Pavimento effetto teak: linee scure su una superficie liscia e uniforme.*
+*Teak sintetico con doghe chiare e fughe scure. Foto: [Durateakpeter / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dura_sample.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ritagliata.*
 
 Sono doghe o pannelli, in genere in PVC, che imitano il disegno e le fughe del teak.
 
@@ -55,6 +55,10 @@ Sono doghe o pannelli, in genere in PVC, che imitano il disegno e le fughe del t
 **Dove funziona meglio:** pozzetto, poppa e prua, per chi vuole l'aspetto classico senza la routine di cura.
 
 ## 3. EVA nautico: comfort per il piede nudo
+
+![Pavimento marrone in EVA nautico con linee scure, accanto a un divano curvo con luci di cortesia](/blog/piso-de-barco-eva-fino.webp)
+
+*EVA nautico di un tipo più sottile, con linee scure che ricordano il teak.*
 
 ![Gradini di una barca a motore con pavimento in pannelli tagliati su misura e scanalature che ricordano le doghe di legno](/blog/piso-de-barco-placas.webp)
 
@@ -141,4 +145,4 @@ Dipende dalla superficie, dal materiale e dallo stato della base sottostante. La
 
 Ogni barca custodisce storie: il primo tuffo dei bambini, il lungo pranzo con gli amici, il silenzio di fine pomeriggio. Il pavimento c'è in tutte, e merita di essere scelto con cura. Se stai pensando di rinnovare il tuo, saremo felici di conoscere la tua storia. [Scrivi ad A·MAR su WhatsApp](https://wa.me/5547999334564) e raccontaci come vivi la tua barca. Cominciamo da lì, senza fretta, e pensiamo insieme a ciò che ha senso per te.
 
-*Foto: Jessica Zancanella. Quella della moquette è pubblicata con l'autorizzazione del proprietario della barca. Le altre sono state scattate al Marina Itajaí Boat Show 2026, su imbarcazioni mostrate come esempio che non sono progetti di A·MAR.*
+*Foto: Jessica Zancanella, tranne quella del teak sintetico, accreditata nella didascalia. Quella della moquette è pubblicata con l'autorizzazione del proprietario della barca. Le altre sono state scattate al Marina Itajaí Boat Show 2026, su imbarcazioni mostrate come esempio che non sono progetti di A·MAR.*
