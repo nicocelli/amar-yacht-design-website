@@ -64,6 +64,8 @@ const articleSchema = {
   .article-body :global(li) { margin-block: .5rem; }
   .article-body :global(img) { border-radius: var(--radius-media); }
   .article-body :global(blockquote) { border-left: 2px solid var(--color-oak); padding-left: 1.5rem; }
-  .article-body :global(table) { display: block; overflow-x: auto; border-collapse: collapse; }
+  .article-body :global(table) { display: block; margin-block: 1.5rem; overflow-x: auto; overflow-wrap: normal; border-collapse: collapse; }
   .article-body :global(td), .article-body :global(th) { border: 1px solid var(--color-taupe); padding: .75rem; }
+  .article-body :global(th) { text-align: left; }
+  @media (max-width: 640px) { .article-body :global(table) { font-size: .75rem; line-height: 1.6; } .article-body :global(td), .article-body :global(th) { padding: .55rem .35rem; } }
 </style>
