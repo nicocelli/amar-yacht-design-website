@@ -126,22 +126,23 @@ export const en: Textos = {
     titulo: 'The same boat, a different way of living on board.',
     texto:
       'No changes to the structure or the layout. What changes is the upholstery, the flooring and the styling. Surface decisions that rewrite how the whole space feels.',
+    nota: 'The “after” images are design simulations.',
     arraste: 'Drag to compare',
     antes: 'Before',
     depois: 'After',
     comparar: 'Compare before and after',
     salao: {
       nome: 'Main salon',
-      resumo: 'New flooring and upholstery. Layout and joinery stayed as they were.',
+      resumo: 'Proposed new flooring and upholstery. Layout and joinery stay as they are.',
       antes: 'Salon before the refit: cream leather sofa and beige carpet.',
-      depois: 'The same salon after the refit: sofa in pale textured fabric and dark wood flooring.',
+      depois: 'Simulation of the same salon after the refit: sofa in pale textured fabric and dark wood flooring.',
     },
     cockpit: {
       nome: 'Cockpit',
-      resumo: 'Upholstery in pale marine fabric, and teak flooring in place of the carpet.',
+      resumo: 'Proposed upholstery in pale marine fabric, and teak flooring in place of the carpet.',
       antes: 'Cockpit before the refit: white vinyl upholstery and gray carpet.',
       depois:
-        'The same cockpit after the refit: pale fabric upholstery with blue cushions and teak flooring.',
+        'Simulation of the same cockpit after the refit: pale fabric upholstery with blue cushions and teak flooring.',
     },
   },
   metodo: {

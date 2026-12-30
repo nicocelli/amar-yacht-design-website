@@ -128,23 +128,24 @@ export const it: Textos = {
     titulo: 'La stessa barca, un altro modo di vivere a bordo.',
     texto:
       'Nessuna modifica alla struttura o al layout dell’imbarcazione. Cambiano gli imbottiti, il pavimento e l’atmosfera. Scelte di superficie che riscrivono la percezione dell’intero spazio.',
+    nota: 'Le immagini del “dopo” sono simulazioni di progetto.',
     arraste: 'Trascina per confrontare',
     antes: 'Prima',
     depois: 'Dopo',
     comparar: 'Confronta prima e dopo',
     salao: {
       nome: 'Salone principale',
-      resumo: 'Pavimento e imbottiti rifatti. Layout e falegnameria sono rimasti com’erano.',
+      resumo: 'Proposta di nuovo pavimento e nuovi imbottiti. Layout e falegnameria restano come sono.',
       antes: 'Salone prima del refit: divano in pelle color crema e moquette beige.',
       depois:
-        'Lo stesso salone dopo il refit: divano in tessuto chiaro materico e pavimento in legno scuro.',
+        'Simulazione dello stesso salone dopo il refit: divano in tessuto chiaro materico e pavimento in legno scuro.',
     },
     cockpit: {
       nome: 'Pozzetto',
-      resumo: 'Imbottiti in tessuto nautico chiaro e pavimento in teak al posto della moquette.',
+      resumo: 'Proposta di imbottiti in tessuto nautico chiaro e pavimento in teak al posto della moquette.',
       antes: 'Pozzetto prima del refit: imbottiti in vinile bianco e moquette grigia.',
       depois:
-        'Lo stesso pozzetto dopo il refit: imbottiti in tessuto chiaro con cuscini blu e pavimento in teak.',
+        'Simulazione dello stesso pozzetto dopo il refit: imbottiti in tessuto chiaro con cuscini blu e pavimento in teak.',
     },
   },
   metodo: {

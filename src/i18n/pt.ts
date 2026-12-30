@@ -148,23 +148,24 @@ export const pt = {
     titulo: 'O mesmo barco, outra forma de viver a bordo.',
     texto:
       'Nenhuma mudança na estrutura ou no layout da embarcação. O que muda é a estofaria, o piso e a ambientação. Decisões de superfície que reescrevem a percepção do espaço inteiro.',
+    nota: 'As imagens de “depois” são simulações do projeto.',
     arraste: 'Arraste para comparar',
     antes: 'Antes',
     depois: 'Depois',
     comparar: 'Comparar antes e depois',
     salao: {
       nome: 'Salão principal',
-      resumo: 'Piso e estofaria refeitos. Layout e marcenaria permaneceram como estavam.',
+      resumo: 'Proposta de novo piso e nova estofaria. Layout e marcenaria permanecem como estão.',
       antes: 'Salão antes do refit: sofá em couro creme e piso revestido em carpete bege.',
       depois:
-        'O mesmo salão depois do refit: sofá em tecido claro texturizado e piso em madeira escura.',
+        'Simulação do mesmo salão depois do refit: sofá em tecido claro texturizado e piso em madeira escura.',
     },
     cockpit: {
       nome: 'Cockpit',
-      resumo: 'Estofaria em tecido náutico claro e piso em teka no lugar do carpete.',
+      resumo: 'Proposta de estofaria em tecido náutico claro e piso em teca no lugar do carpete.',
       antes: 'Cockpit antes do refit: estofados em vinil branco e piso revestido em carpete cinza.',
       depois:
-        'O mesmo cockpit depois do refit: estofados em tecido claro com almofadas azuis e piso em teka.',
+        'Simulação do mesmo cockpit depois do refit: estofados em tecido claro com almofadas azuis e piso em teca.',
     },
   },
   metodo: {

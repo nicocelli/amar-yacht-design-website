@@ -128,23 +128,24 @@ export const es: Textos = {
     titulo: 'El mismo barco, otra forma de vivir a bordo.',
     texto:
       'Ningún cambio en la estructura ni en la distribución de la embarcación. Lo que cambia es la tapicería, el suelo y la ambientación. Decisiones de superficie que reescriben la percepción de todo el espacio.',
+    nota: 'Las imágenes del “después” son simulaciones del proyecto.',
     arraste: 'Arrastra para comparar',
     antes: 'Antes',
     depois: 'Después',
     comparar: 'Comparar antes y después',
     salao: {
       nome: 'Salón principal',
-      resumo: 'Suelo y tapicería renovados. La distribución y la carpintería se mantuvieron.',
+      resumo: 'Propuesta de nuevo suelo y nueva tapicería. La distribución y la carpintería se mantienen.',
       antes: 'Salón antes del refit: sofá de cuero crema y suelo con moqueta beige.',
       depois:
-        'El mismo salón después del refit: sofá de tejido claro con textura y suelo de madera oscura.',
+        'Simulación del mismo salón después del refit: sofá de tejido claro con textura y suelo de madera oscura.',
     },
     cockpit: {
       nome: 'Bañera',
-      resumo: 'Tapicería en tejido náutico claro y suelo de teca en lugar de la moqueta.',
+      resumo: 'Propuesta de tapicería en tejido náutico claro y suelo de teca en lugar de la moqueta.',
       antes: 'Bañera antes del refit: tapicería de vinilo blanco y suelo con moqueta gris.',
       depois:
-        'La misma bañera después del refit: tapicería de tejido claro con cojines azules y suelo de teca.',
+        'Simulación de la misma bañera después del refit: tapicería de tejido claro con cojines azules y suelo de teca.',
     },
   },
   metodo: {
