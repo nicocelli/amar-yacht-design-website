@@ -42,7 +42,7 @@ const colecao = [
     </svg>
   </div>
 
-  <div class="wrap relative z-10 flex flex-1 flex-col justify-center pt-28 pb-16 lg:pt-14 lg:pb-32">
+  <div class="hero-conteudo wrap relative z-10 flex flex-1 flex-col justify-center pt-28 pb-16 lg:pt-14 lg:pb-32">
     {/*
       A pilha é irmã do bloco de texto num flex com items-stretch: em vez de receber
       uma altura fixa, ela herda a do texto. Assim vai exatamente do topo da marca
@@ -113,6 +113,17 @@ const colecao = [
     </a>
   </div>
 </section>
+
+<style>
+  /* Notebooks de tela baixa: o texto ocupa quase toda a altura e, centralizado,
+     subia para trás da barra fixa. Aqui ele começa sempre abaixo dela. */
+  @media (min-width: 64rem) and (max-height: 860px) {
+    .hero-conteudo {
+      padding-top: 6.75rem;
+      padding-bottom: 5rem;
+    }
+  }
+</style>
 
 <script>
   const raiz = document.documentElement;
