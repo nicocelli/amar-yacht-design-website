@@ -11,6 +11,8 @@ const blog = defineCollection({
     updatedAt: z.coerce.date().optional(),
     category: z.enum(['Refit e interiores', 'Materiais e revestimentos', 'Conforto a bordo', 'Mercado e novidades']),
     author: z.string().default('Jessica Zancanella'),
+    /** Só nas traduções: como a página aparece no endereço. Sem ele, vale o nome do arquivo. */
+    endereco: z.string().regex(/^[a-z0-9-]+$/).optional(),
     draft: z.boolean().default(true),
   }),
 });
@@ -30,6 +32,8 @@ const projetos = defineCollection({
     capaAlt: z.string().min(1),
     ordem: z.number().default(100),
     artigo: z.string().optional(),
+    /** Só nas traduções: como a página aparece no endereço. Sem ele, vale o nome do arquivo. */
+    endereco: z.string().regex(/^[a-z0-9-]+$/).optional(),
     draft: z.boolean().default(true),
   }),
 });

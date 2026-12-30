@@ -1,0 +1,7 @@
+---
+import Blog from '../../../views/Blog.astro';
+import { outrosIdiomas } from '../../../i18n';
+
+export const getStaticPaths = () => outrosIdiomas.map((lang) => ({ params: { lang } }));
+---
+<Blog />

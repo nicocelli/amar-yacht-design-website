@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Projeto from '../../../views/Projeto.astro';
+import { outrosIdiomas, pastaProjetos } from '../../../i18n';
+import { publishedProjects } from '../../../lib/projetos';
+import { enderecoDe } from '../../../lib/traducoes';
+
+export async function getStaticPaths() {
+  const porIdioma = await Promise.all(outrosIdiomas.map(async (lang) =>
+    (await publishedProjects(lang)).map((projeto) => ({
+      params: { lang, projetos: pastaProjetos[lang], id: enderecoDe(projeto) }, props: { projeto },
+    }))));
+  return porIdioma.flat();
+}
+interface Props { projeto: CollectionEntry<'projetos'> }
+---
+<Projeto projeto={Astro.props.projeto} />

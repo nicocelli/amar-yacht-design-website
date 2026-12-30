@@ -1,10 +1,20 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { brand, contact, nav } from '../data/site';
+import { brand, contact } from '../data/site';
+import { contexto, menu, type Versoes } from '../i18n';
+import Idiomas from './Idiomas.astro';
+
+interface Props {
+  /** Endereço desta página nos outros idiomas. */
+  versoes?: Versoes;
+}
+const { versoes } = Astro.props;
+const { t, idioma, ancora } = contexto(Astro.url);
+const telefone = idioma === 'pt' ? contact.phoneDisplay : contact.phoneDisplayIntl;
 
 const ano = new Date().getFullYear();
 
-const links = [...nav, { label: 'Contato', href: '#contato' }];
+const links = [...menu(idioma), { label: t.nav.contato, secao: 'contato' }];
 /** Duas colunas preenchidas de cima para baixo — a leitura natural de uma lista. */
 const linhas = Math.ceil(links.length / 2);
 ---
@@ -18,11 +28,11 @@ const linhas = Math.ceil(links.length / 2);
           class="mt-7 font-sans text-[0.6875rem] font-normal text-limestone/65"
           style="letter-spacing:0.2em;text-indent:0.2em;line-height:1"
         >
-          {brand.line}
+          {t.marca.linha}
         </p>
       </div>
 
-      <nav aria-label="Rodapé" class="lg:pt-2">
+      <nav aria-label={t.nav.rodape} class="lg:pt-2">
         <ul
           class="grid grid-flow-col gap-x-10 sm:gap-x-14"
           style={`grid-template-rows:repeat(${linhas},auto)`}
@@ -31,7 +41,7 @@ const linhas = Math.ceil(links.length / 2);
             links.map((item) => (
               <li>
                 <a
-                  href={item.href.startsWith('#') && Astro.url.pathname !== '/' ? `/${item.href}` : item.href}
+                  href={'href' in item && item.href ? item.href : ancora(item.secao!)}
                   class="block py-2.5 font-sans text-[0.8125rem] text-limestone/65 transition-colors duration-300 hover:text-limestone"
                 >
                   {item.label}
@@ -45,7 +55,7 @@ const linhas = Math.ceil(links.length / 2);
       <address class="not-italic lg:pt-2">
         <p class="font-display text-xl leading-relaxed font-light text-limestone/90">
           {brand.founder}<br />
-          <span class="text-limestone/60">{brand.role}</span>
+          <span class="text-limestone/60">{t.marca.papel}</span>
         </p>
         <ul class="mt-5">
           <li>
@@ -55,7 +65,7 @@ const linhas = Math.ceil(links.length / 2);
               rel="noopener noreferrer"
               class="block py-2.5 font-sans text-[0.8125rem] text-limestone/65 transition-colors duration-300 hover:text-limestone"
             >
-              {contact.phoneDisplay}
+              {telefone}
             </a>
           </li>
           {
@@ -80,15 +90,17 @@ const linhas = Math.ceil(links.length / 2);
               {contact.instagramHandle}
             </a>
           </li>
-          <li class="py-2.5 font-sans text-[0.8125rem] text-limestone/65">{brand.location}</li>
+          <li class="py-2.5 font-sans text-[0.8125rem] text-limestone/65">{t.marca.local}</li>
         </ul>
       </address>
     </div>
 
+    <Idiomas versoes={versoes} />
+
     <div
-      class="mt-16 flex flex-col gap-4 border-t border-limestone/20 pt-8 sm:flex-row sm:items-center sm:justify-between"
+      class="mt-8 flex flex-col gap-4 border-t border-limestone/20 pt-8 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p class="eyebrow text-limestone/60">{brand.signature}</p>
+      <p class="eyebrow text-limestone/60">{t.marca.assinatura.join(' ')}</p>
       <p class="font-sans text-[0.75rem] text-limestone/60">
         © {ano} {brand.name}
       </p>

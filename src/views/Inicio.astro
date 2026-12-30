@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import Sobre from '../components/sections/Sobre.astro';
+import Interiores from '../components/sections/Interiores.astro';
+import Refit from '../components/sections/Refit.astro';
+import AntesDepois from '../components/sections/AntesDepois.astro';
+import Metodo from '../components/sections/Metodo.astro';
+import Assinatura from '../components/sections/Assinatura.astro';
+// Fora do ar por ora — os componentes seguem no projeto, prontos para voltar.
+// import Parcerias from '../components/sections/Parcerias.astro';
+// import Marcas from '../components/sections/Marcas.astro';
+import Contato from '../components/sections/Contato.astro';
+import { contexto, rotas, versoesDe } from '../i18n';
+
+const { t } = contexto(Astro.url);
+const versoes = versoesDe(rotas.inicio);
+---
+
+<Base
+  title={t.seo.inicioTitulo}
+  description={t.seo.inicioDescricao}
+  versoes={versoes}
+>
+  <Nav versoes={versoes} />
+  <main id="conteudo">
+    <Hero />
+    <Sobre />
+    <Interiores />
+    <Refit />
+    <AntesDepois />
+    <Metodo />
+    <Assinatura />
+    {/* <Parcerias /> */}
+    {/* <Marcas /> */}
+    <Contato />
+  </main>
+  <Footer versoes={versoes} />
+</Base>

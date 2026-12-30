@@ -1,21 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import Wordmark from '../components/Wordmark.astro';
+import { idiomas, infoIdioma, rotas, textosDe } from '../i18n';
+
+// A Cloudflare serve esta única página para qualquer endereço inexistente. Ela nasce em
+// português e o script troca os textos quando o endereço começa com /en, /es ou /it.
+const t = textosDe('pt').erro404;
+const versoes404 = Object.fromEntries(
+  idiomas.map((l) => [l, { ...textosDe(l).erro404, html: infoIdioma[l].html, inicio: rotas.inicio(l) }]),
+);
 ---
 
-<Base title="Página não encontrada | A·MAR Yacht Design" description="A página que você procura não existe." noindex>
+<Base title={t.seoTitulo} description={t.titulo} noindex>
   <main id="conteudo" class="wrap flex min-h-svh flex-col items-center justify-center py-24 text-center">
     <Wordmark size="md" dot />
-    <p class="eyebrow mt-16">Erro 404</p>
-    <h1 class="display-lg mt-6 max-w-[16ch]">Esta página não existe.</h1>
+    <p class="eyebrow mt-16" data-404="chapeu">{t.chapeu}</p>
+    <h1 class="display-lg mt-6 max-w-[16ch]" data-404="titulo">{t.titulo}</h1>
     <a
       href="/"
+      data-404-inicio
       class="mt-12 inline-flex items-center gap-3 rounded-full bg-ocean px-8 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.2em] text-limestone transition-colors duration-300 hover:bg-ocean-deep"
     >
-      Voltar ao início
+      <span data-404="voltar">{t.voltar}</span>
       <svg width="16" height="8" viewBox="0 0 16 8" fill="none" aria-hidden="true">
         <path d="M0 4h14M11 1l3 3-3 3" stroke="currentColor" stroke-width="1"></path>
       </svg>
     </a>
   </main>
+  <script is:inline define:vars={{ versoes404 }}>
+    const v = versoes404[location.pathname.split('/')[1]];
+    if (v) {
+      document.documentElement.lang = v.html;
+      document.title = v.seoTitulo;
+      document.querySelectorAll('[data-404]').forEach((el) => (el.textContent = v[el.dataset['404']]));
+      document.querySelector('[data-404-inicio]').setAttribute('href', v.inicio);
+    }
+  </script>
 </Base>

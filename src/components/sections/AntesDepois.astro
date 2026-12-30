@@ -1,11 +1,15 @@
 ---
 import SectionHead from '../SectionHead.astro';
 import Comparador from '../Comparador.astro';
+import { contexto } from '../../i18n';
 
 import salaoAntes from '../../assets/refit-salao-antes.png';
 import salaoDepois from '../../assets/refit-salao-depois.png';
 import cockpitAntes from '../../assets/refit-cockpit-antes.png';
 import cockpitDepois from '../../assets/refit-cockpit-depois.png';
+
+const { t } = contexto(Astro.url);
+const { salao, cockpit } = t.antesDepois;
 
 /**
  * As fotos de cada par têm proporções próprias (9:16 no salão, 3:4 no cockpit).
@@ -15,34 +19,34 @@ import cockpitDepois from '../../assets/refit-cockpit-depois.png';
 const ambientes = [
   {
     id: 'salao',
-    nome: 'Salão principal',
-    resumo: 'Piso e estofaria refeitos. Layout e marcenaria permaneceram como estavam.',
+    nome: salao.nome,
+    resumo: salao.resumo,
     larguras: [320, 480, 675],
     tamanhos: '(min-width: 1024px) 30rem, 92vw',
     posicao: 'center 78%',
     antes: {
       src: salaoAntes,
-      alt: 'Salão antes do refit: sofá em couro creme e piso revestido em carpete bege.',
+      alt: salao.antes,
     },
     depois: {
       src: salaoDepois,
-      alt: 'O mesmo salão depois do refit: sofá em tecido claro texturizado e piso em madeira escura.',
+      alt: salao.depois,
     },
   },
   {
     id: 'cockpit',
-    nome: 'Cockpit',
-    resumo: 'Estofaria em tecido náutico claro e piso em teka no lugar do carpete.',
+    nome: cockpit.nome,
+    resumo: cockpit.resumo,
     larguras: [360, 560, 900],
     tamanhos: '(min-width: 1024px) 30rem, 92vw',
     posicao: 'center 62%',
     antes: {
       src: cockpitAntes,
-      alt: 'Cockpit antes do refit: estofados em vinil branco e piso revestido em carpete cinza.',
+      alt: cockpit.antes,
     },
     depois: {
       src: cockpitDepois,
-      alt: 'O mesmo cockpit depois do refit: estofados em tecido claro com almofadas azuis e piso em teka.',
+      alt: cockpit.depois,
     },
   },
 ];
@@ -50,19 +54,18 @@ const ambientes = [
 
 <section id="antes-depois" class="wrap py-section">
   <SectionHead
-    eyebrow="Antes e depois"
-    title="O mesmo barco, outra forma de viver a bordo."
+    eyebrow={t.antesDepois.chapeu}
+    title={t.antesDepois.titulo}
     titleClass="max-w-[22ch]"
   >
     <p class="mt-7 max-w-[62ch] text-[0.9375rem] leading-relaxed text-graphite/70">
-      Nenhuma mudança na estrutura ou no layout da embarcação. O que muda é a estofaria, o piso e a
-      ambientação. Decisões de superfície que reescrevem a percepção do espaço inteiro.
+      {t.antesDepois.texto}
     </p>
     <p class="eyebrow mt-7 flex items-center gap-3">
       <svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true">
         <path d="M8 1L4 5l4 4M14 1l4 4-4 4" stroke="currentColor" stroke-width="1.25"></path>
       </svg>
-      Arraste para comparar
+      {t.antesDepois.arraste}
     </p>
   </SectionHead>
 

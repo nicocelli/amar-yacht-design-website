@@ -333,9 +333,9 @@ html[data-hora='noite'] .hero-dia {
 html:not([data-hora]) .hero-saudacao {
   display: none;
 }
-html[data-hora='manha'] .hero-saudacao-texto::before { content: 'Bom dia'; }
-html[data-hora='tarde'] .hero-saudacao-texto::before { content: 'Boa tarde'; }
-html[data-hora='noite'] .hero-saudacao-texto::before { content: 'Boa noite'; }
+html[data-hora='manha'] .hero-saudacao-texto::before { content: attr(data-manha); }
+html[data-hora='tarde'] .hero-saudacao-texto::before { content: attr(data-tarde); }
+html[data-hora='noite'] .hero-saudacao-texto::before { content: attr(data-noite); }
 .hero-dia a.bg-ocean:hover {
   opacity: 0.88;
 }

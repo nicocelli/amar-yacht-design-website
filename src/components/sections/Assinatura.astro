@@ -2,8 +2,11 @@
 import { Image } from 'astro:assets';
 import Wordmark from '../Wordmark.astro';
 import { brand } from '../../data/site';
+import { contexto } from '../../i18n';
 // PROVISÓRIA: banco de imagens (licença Pexels). Trocar por foto própria da A·MAR.
 import crepusculo from '../../assets/assinatura-crepusculo.jpg';
+
+const { t } = contexto(Astro.url);
 
 /**
  * Respiro de marca que fecha a narrativa do método.
@@ -55,7 +58,7 @@ import crepusculo from '../../assets/assinatura-crepusculo.jpg';
         class="font-sans font-normal text-limestone/75"
         style="font-size:clamp(0.6rem,1.95vw,1.72rem);letter-spacing:0.42em;text-indent:0.42em;line-height:1;margin-top:clamp(1.3rem,5.11vw,4.5rem)"
       >
-        {brand.line}
+        {t.marca.linha}
       </p>
     </div>
   </div>

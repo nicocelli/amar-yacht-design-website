@@ -1,0 +1,69 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { publishedPosts, formatDate } from '../lib/blog';
+import { enderecoDe, versoesDoConteudo } from '../lib/traducoes';
+import { contexto, rotas } from '../i18n';
+import { SITE_URL } from '../data/site';
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { t, idioma, ancora } = contexto(Astro.url);
+const b = t.blog;
+const versoes = await versoesDoConteudo(post, publishedPosts, rotas.artigo);
+const articleSchema = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: post.data.title, description: post.data.description,
+  datePublished: post.data.publishedAt.toISOString(),
+  dateModified: (post.data.updatedAt ?? post.data.publishedAt).toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'A·MAR Yacht Design', url: SITE_URL },
+  mainEntityOfPage: `${SITE_URL}${rotas.artigo(idioma, enderecoDe(post))}`,
+};
+---
+<Base title={`${post.data.title} | ${b.seoSufixo}`} description={post.data.description} versoes={versoes}>
+  <Nav versoes={versoes} />
+  <main id="conteudo" class="wrap pb-20 pt-36 md:pt-44">
+    <article class="mx-auto max-w-3xl">
+      <a href={rotas.blog(idioma)} class="eyebrow underline underline-offset-4">← {b.voltar}</a>
+      <header class="mt-10 border-b border-taupe/40 pb-10">
+        <p class="eyebrow">{b.categorias[post.data.category].titulo}</p>
+        <h1 class="display-lg mt-5">{post.data.title}</h1>
+        <p class="lede mt-6">{post.data.description}</p>
+        <p class="mt-6 text-sm text-ink-muted">{b.por} {post.data.author} · <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt, idioma)}</time></p>
+        {post.data.updatedAt && <p class="mt-2 text-sm text-ink-muted">{b.atualizado} {formatDate(post.data.updatedAt, idioma)}</p>}
+      </header>
+      {headings.some((heading) => heading.depth === 2) && (
+        <nav aria-label={b.nesteArtigo} class="mt-10 rounded-card bg-sand/55 p-6">
+          <p class="eyebrow">{b.nesteArtigo}</p>
+          <ul class="mt-4 space-y-2">{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={`#${heading.slug}`} class="text-sm underline underline-offset-4">{heading.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="article-body mt-10"><Content /></div>
+      <aside class="mt-14 rounded-card bg-sand/55 p-8">
+        <h2 class="display-md">{t.comum.pensarBarco}</h2>
+        <p class="mt-4">{t.comum.converseTexto}</p>
+        <a href={ancora('contato')} class="mt-5 inline-block text-ocean underline underline-offset-4">{t.comum.iniciarConversa} →</a>
+      </aside>
+    </article>
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} is:inline />
+  </main>
+  <Footer versoes={versoes} />
+</Base>
+<style>
+  .article-body { line-height: 1.85; overflow-wrap: anywhere; }
+  .article-body :global(p), .article-body :global(ul), .article-body :global(ol) { margin-block: 1.25rem; }
+  .article-body :global(h2) { margin-top: 2.75rem; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  .article-body :global(h3) { margin-top: 2rem; font-size: 1.7rem; }
+  .article-body :global(a) { color: var(--color-ocean); text-decoration: underline; text-underline-offset: 4px; }
+  .article-body :global(ul) { list-style: disc; padding-left: 1.5rem; }
+  .article-body :global(ol) { list-style: decimal; padding-left: 1.5rem; }
+  .article-body :global(li) { margin-block: .5rem; }
+  .article-body :global(img) { border-radius: var(--radius-media); }
+  .article-body :global(blockquote) { border-left: 2px solid var(--color-oak); padding-left: 1.5rem; }
+  .article-body :global(table) { display: block; overflow-x: auto; border-collapse: collapse; }
+  .article-body :global(td), .article-body :global(th) { border: 1px solid var(--color-taupe); padding: .75rem; }
+</style>

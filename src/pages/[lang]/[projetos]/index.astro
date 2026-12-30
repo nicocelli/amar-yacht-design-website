@@ -1,0 +1,8 @@
+---
+import Projetos from '../../../views/Projetos.astro';
+import { outrosIdiomas, pastaProjetos } from '../../../i18n';
+
+export const getStaticPaths = () =>
+  outrosIdiomas.map((lang) => ({ params: { lang, projetos: pastaProjetos[lang] } }));
+---
+<Projetos />

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { enderecoDe } from '../lib/traducoes';
+import { publishedProjects } from '../lib/projetos';
+import { contexto, rotas, versoesDe } from '../i18n';
+
+const { t, idioma, ancora } = contexto(Astro.url);
+const p = t.projetos;
+const projetos = await publishedProjects(idioma);
+const versoes = versoesDe(rotas.projetos);
+---
+<Base title={p.seoTitulo} description={p.seoDescricao} versoes={versoes}>
+  <Nav versoes={versoes} />
+  <main id="conteudo" class="pt-28 md:pt-36">
+    <section class="wrap pb-14 pt-8 lg:pb-20 lg:pt-12" aria-labelledby="projetos-title">
+      <a href={rotas.inicio(idioma)} class="eyebrow underline underline-offset-4 hover:text-ocean">{t.comum.inicio}</a>
+      <div class="mt-10 max-w-3xl">
+        <p class="eyebrow">{p.chapeu}</p>
+        <h1 id="projetos-title" class="display-lg mt-6 max-w-[18ch]">{p.titulo}</h1>
+        <p class="lede mt-7 max-w-[44ch]">{p.abertura}</p>
+        <p class="mt-6 max-w-[56ch] text-graphite/85">{p.texto}</p>
+      </div>
+    </section>
+
+    <section class="wrap pb-16 md:pb-24" aria-label={p.lista}>
+      {projetos.length ? (
+        <div class="grid gap-x-8 gap-y-14 md:grid-cols-2">
+          {projetos.map((projeto, i) => (
+            <article class:list={['group flex flex-col', i === 0 && projetos.length > 1 && 'md:col-span-2']}>
+              <a href={rotas.projeto(idioma, enderecoDe(projeto))} class="block overflow-hidden rounded-media" tabindex="-1" aria-hidden="true">
+                <img
+                  src={projeto.data.capa}
+                  alt=""
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class:list={['w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none', i === 0 && projetos.length > 1 ? 'aspect-[16/9]' : 'aspect-[4/3]']}
+                />
+              </a>
+              <p class="eyebrow mt-6">{p.tipos[projeto.data.tipo]} · {projeto.data.ano}</p>
+              <h2 class="display-md mt-3">
+                <a href={rotas.projeto(idioma, enderecoDe(projeto))} class="hover:underline underline-offset-4">{projeto.data.title}</a>
+              </h2>
+              <p class="mt-2 text-sm text-ink-muted">{projeto.data.embarcacao}{projeto.data.local && ` · ${projeto.data.local}`}</p>
+              <p class="mt-4 max-w-[56ch] text-graphite/85">{projeto.data.description}</p>
+              {projeto.data.natureza !== 'Projeto executado' && (
+                <p class="mt-4 text-xs text-ink-muted">{p.naturezas[projeto.data.natureza]}</p>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="max-w-3xl rounded-card border border-taupe/50 p-8 md:p-10">
+          <h2 class="font-display text-3xl">{p.vazioTitulo}</h2>
+          <p class="mt-4 max-w-[54ch] text-graphite/85">{p.vazioTexto}</p>
+        </div>
+      )}
+
+      <div class="mt-20 border-t border-taupe/40 pt-10">
+        <h2 class="display-md">{t.comum.pensarBarco}</h2>
+        <p class="mt-4 max-w-[54ch]">{t.comum.conte}</p>
+        <a href={ancora('contato')} class="mt-7 inline-block rounded-full bg-ocean px-7 py-4 text-xs uppercase tracking-[0.15em] text-limestone hover:bg-ocean-deep">{t.comum.converse}</a>
+      </div>
+    </section>
+  </main>
+  <Footer versoes={versoes} />
+</Base>

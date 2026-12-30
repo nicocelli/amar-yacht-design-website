@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Artigo from '../../../views/Artigo.astro';
+import { outrosIdiomas } from '../../../i18n';
+import { publishedPosts } from '../../../lib/blog';
+import { enderecoDe } from '../../../lib/traducoes';
+
+export async function getStaticPaths() {
+  const porIdioma = await Promise.all(outrosIdiomas.map(async (lang) =>
+    (await publishedPosts(lang)).map((post) => ({ params: { lang, id: enderecoDe(post) }, props: { post } }))));
+  return porIdioma.flat();
+}
+interface Props { post: CollectionEntry<'blog'> }
+---
+<Artigo post={Astro.props.post} />

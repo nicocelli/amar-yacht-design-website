@@ -1,0 +1,74 @@
+---
+/**
+ * Seletor de idioma da barra. É um <details>: abre e fecha sem JavaScript, e o
+ * script só acrescenta o fechar ao clicar fora ou com Esc.
+ *
+ * Leva para a mesma página no outro idioma; se ela não tiver tradução, para o
+ * início daquele idioma.
+ */
+import { contexto, idiomas, infoIdioma, rotas, type Versoes } from '../i18n';
+
+interface Props {
+  versoes?: Versoes;
+}
+const { versoes = {} } = Astro.props;
+const { t, idioma } = contexto(Astro.url);
+---
+
+<details class="seletor relative" data-seletor-idioma>
+  <summary
+    class="flex cursor-pointer list-none items-center gap-1.5 rounded-full px-2 py-3 font-sans text-[0.75rem] tracking-[0.1em] text-ocean uppercase"
+    aria-label={`${t.nav.idioma}: ${infoIdioma[idioma].nome}`}
+  >
+    {idioma}
+    <svg width="8" height="5" viewBox="0 0 8 5" fill="none" aria-hidden="true">
+      <path d="M1 .75l3 3 3-3" stroke="currentColor"></path>
+    </svg>
+  </summary>
+  <ul class="absolute top-full right-0 z-10 mt-1 min-w-36 rounded-soft border border-taupe/40 bg-limestone py-2 shadow-[0_14px_40px_-22px_rgba(14,42,61,0.38)]">
+    {
+      idiomas.map((l) => (
+        <li>
+          <a
+            href={versoes[l] ?? rotas.inicio(l)}
+            lang={infoIdioma[l].html}
+            hreflang={infoIdioma[l].html}
+            aria-current={l === idioma ? 'true' : undefined}
+            class:list={[
+              'block px-5 py-2.5 font-sans text-[0.8125rem] transition-colors duration-300 hover:text-ocean',
+              l === idioma ? 'text-ocean underline decoration-taupe underline-offset-4' : 'text-graphite/80',
+            ]}
+          >
+            {infoIdioma[l].nome}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg {
+    transition: rotate 300ms ease;
+  }
+  .seletor[open] summary svg {
+    rotate: 180deg;
+  }
+</style>
+
+<script>
+  const seletor = document.querySelector<HTMLDetailsElement>('[data-seletor-idioma]');
+  if (seletor) {
+    document.addEventListener('click', (e) => {
+      if (!seletor.contains(e.target as Node)) seletor.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !seletor.open) return;
+      seletor.open = false;
+      seletor.querySelector('summary')?.focus();
+    });
+  }
+</script>

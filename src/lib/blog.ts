@@ -1,18 +1,14 @@
 import { getCollection } from 'astro:content';
+import { infoIdioma, type Idioma } from '../i18n';
+import { idiomaDoItem } from './traducoes';
 
-export const blogCategories = [
-  { title: 'Refit e interiores', description: 'Planejamento e transformação dos espaços a bordo.' },
-  { title: 'Materiais e revestimentos', description: 'Escolhas que unem conforto, estética e desempenho.' },
-  { title: 'Conforto a bordo', description: 'Ideias para aproveitar e viver melhor a embarcação.' },
-  { title: 'Mercado e novidades', description: 'Um olhar sobre os movimentos do universo náutico.' },
-];
-
-export async function publishedPosts() {
+/** Artigos publicados em um idioma, do mais recente ao mais antigo. */
+export async function publishedPosts(idioma: Idioma) {
   const now = new Date();
-  return (await getCollection('blog', ({ data }) => !data.draft && data.publishedAt <= now))
+  return (await getCollection('blog', (post) => !post.data.draft && post.data.publishedAt <= now && idiomaDoItem(post) === idioma))
     .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 }
 
-export const formatDate = (date: Date) => new Intl.DateTimeFormat('pt-BR', {
+export const formatDate = (date: Date, idioma: Idioma) => new Intl.DateTimeFormat(infoIdioma[idioma].og.replace('_', '-'), {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(date);

@@ -1,6 +1,8 @@
 ---
 import SectionHead from '../SectionHead.astro';
-import { parceiros } from '../../data/site';
+import { contexto } from '../../i18n';
+
+const { t } = contexto(Astro.url);
 ---
 
 <section id="parcerias" class="rule-t">
@@ -8,14 +10,12 @@ import { parceiros } from '../../data/site';
     <div class="grid gap-x-16 gap-y-14 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <SectionHead
-          eyebrow="Parcerias"
-          title="Uma rede de profissionais para entregar melhores projetos."
+          eyebrow={t.nav.parcerias}
+          title={t.parcerias.titulo}
         />
 
         <p class="reveal mt-8 max-w-[44ch] text-graphite/85" style="--reveal-delay:100ms">
-          Acreditamos que um bom projeto náutico depende da integração entre design, execução e
-          conhecimento técnico. Nosso objetivo é participar desse ecossistema criando soluções que
-          agreguem valor tanto para o proprietário quanto para a própria embarcação.
+          {t.parcerias.texto}
         </p>
 
         <a
@@ -23,7 +23,7 @@ import { parceiros } from '../../data/site';
           class="reveal mt-10 inline-flex items-center gap-3 border-b border-ocean pb-1 font-sans text-[0.6875rem] uppercase tracking-[0.2em] text-ocean"
           style="--reveal-delay:180ms"
         >
-          Propor uma parceria
+          {t.parcerias.propor}
           <svg width="16" height="8" viewBox="0 0 16 8" fill="none" aria-hidden="true">
             <path d="M0 4h14M11 1l3 3-3 3" stroke="currentColor" stroke-width="1"></path>
           </svg>
@@ -32,7 +32,7 @@ import { parceiros } from '../../data/site';
 
       <ul class="lg:col-span-6 lg:col-start-7">
         {
-          parceiros.map((p, i) => (
+          t.parcerias.lista.map((p, i) => (
             <li
               class="reveal flex items-center gap-5 border-t border-taupe/40 py-6 last:border-b"
               style={`--reveal-delay:${i * 70}ms`}

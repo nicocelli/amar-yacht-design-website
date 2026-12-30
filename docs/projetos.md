@@ -23,3 +23,10 @@ O formato é de **estudo de caso**: cada projeto conta o ponto de partida, o con
 Sempre identifique simulações, renders e estudos conceituais no texto e no campo `natureza`. Projetos que não são de cliente real não devem parecer obra executada.
 
 Sem projetos publicados, a página mostra uma mensagem de preparação.
+
+## Traduzir para inglês, espanhol e italiano
+
+1. Copie o arquivo para a pasta do idioma, com o **mesmo nome**: `src/content/projetos/en/`, `es/` ou `it/`. É o nome igual que liga a tradução ao original.
+2. Traduza `title`, `description`, `ambientes`, `capaAlt` e o texto. `tipo`, `natureza` e `artigo` continuam em português no arquivo; o site traduz sozinho.
+3. Se quiser um endereço no idioma, acrescente `endereco: "phantom-500-ht-refit"` (letras minúsculas sem acento, números e hífens).
+4. Cada tradução tem seu próprio `draft`. Enquanto não estiver publicada, a página não aparece naquele idioma e o seletor leva ao início dele.

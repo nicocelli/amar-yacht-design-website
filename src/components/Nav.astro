@@ -1,34 +1,40 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { nav, contact } from '../data/site';
+import SeletorIdioma from './SeletorIdioma.astro';
+import { contact } from '../data/site';
+import { caminhoLimpo, contexto, menu, type Versoes } from '../i18n';
 
-const homeHref = (href: string) => href.startsWith('#') && Astro.url.pathname !== '/' ? `/${href}` : href;
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => href.startsWith('/') && (path === href || path.startsWith(`${href}/`));
+interface Props {
+  /** Endereço desta página nos outros idiomas. */
+  versoes?: Versoes;
+}
+const { versoes } = Astro.props;
+const { t, idioma, inicio, ancora } = contexto(Astro.url);
+const nav = menu(idioma);
+const path = caminhoLimpo(Astro.url);
+const isCurrent = (href?: string) => !!href && (path === href || path.startsWith(`${href}/`));
 
-const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-  'Olá! Vim pelo site da A·MAR e gostaria de conversar sobre um projeto.',
-)}`;
+const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.whatsappDireto)}`;
 ---
 
 <header
   id="site-nav"
-  data-home={Astro.url.pathname === '/' ? '' : undefined}
+  data-home={inicio ? '' : undefined}
   class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-limestone transition-[border-color,box-shadow] duration-500 data-[stuck]:border-taupe/40"
 >
   <div class="wrap flex items-center justify-between gap-6 py-4 md:py-5">
-    <a href={homeHref("#topo")} aria-label="A·MAR Yacht Design, ir para o início" class="shrink-0">
+    <a href={ancora('topo')} aria-label={t.nav.irInicio} class="shrink-0">
       <Wordmark size="sm" />
     </a>
 
-    <nav aria-label="Navegação principal" class="hidden lg:block">
+    <nav aria-label={t.nav.principal} class="hidden lg:block">
       <ul class="flex items-center gap-5 xl:gap-8">
         {
           nav.map((item) => (
             <li>
               <a
-                href={homeHref(item.href)}
-                data-secao={item.href.startsWith('#') ? item.href.slice(1) : undefined}
+                href={item.href ?? ancora(item.secao!)}
+                data-secao={item.secao}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
                 class="nav-link font-sans text-[0.8125rem] text-graphite/80 transition-colors duration-300 hover:text-ocean"
               >
@@ -41,11 +47,13 @@ const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
     </nav>
 
     <div class="flex items-center gap-3">
+      <SeletorIdioma versoes={versoes} />
+
       <a
-        href={homeHref("#contato")}
+        href={ancora('contato')}
         class="hidden rounded-full border border-ocean px-5 py-3 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-ocean transition-colors duration-300 hover:bg-ocean hover:text-limestone sm:inline-block"
       >
-        Iniciar um projeto
+        {t.nav.iniciar}
       </a>
 
       <a
@@ -62,9 +70,11 @@ const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
         id="nav-toggle"
         aria-expanded="false"
         aria-controls="nav-drawer"
+        data-abrir={t.nav.abrir}
+        data-fechar={t.nav.fechar}
         class="lg:hidden -mr-2 p-2 text-ocean"
       >
-        <span class="sr-only">Abrir menu</span>
+        <span class="sr-only">{t.nav.abrir}</span>
         <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" fill="none">
           <path d="M0 1h22M0 11h22" stroke="currentColor" stroke-width="1"></path>
         </svg>
@@ -129,9 +139,9 @@ const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
         nav.map((item) => (
           <li class="border-b border-taupe/25 last:border-0">
             <a
-              href={homeHref(item.href)}
+              href={item.href ?? ancora(item.secao!)}
               data-nav-link
-              data-secao={item.href.startsWith('#') ? item.href.slice(1) : undefined}
+              data-secao={item.secao}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               class="nav-link-mobile flex items-center gap-3 py-4 font-display text-2xl font-light text-ocean"
             >
@@ -143,11 +153,11 @@ const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
       }
       <li class="pt-5 pb-4">
         <a
-          href={homeHref("#contato")}
+          href={ancora('contato')}
           data-nav-link
           class="inline-block rounded-full border border-ocean px-6 py-3.5 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-ocean"
         >
-          Iniciar um projeto
+          {t.nav.iniciar}
         </a>
       </li>
     </ul>
@@ -176,7 +186,7 @@ const waHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
   const setOpen = (open: boolean) => {
     drawer.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('span')!.textContent = open ? 'Fechar menu' : 'Abrir menu';
+    toggle.querySelector('span')!.textContent = (open ? toggle.dataset.fechar : toggle.dataset.abrir) ?? '';
     if (open) header.setAttribute('data-stuck', '');
   };
 

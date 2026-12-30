@@ -1,5 +1,8 @@
 ---
 import { marcasNauticas } from '../../data/site';
+import { contexto } from '../../i18n';
+
+const { t } = contexto(Astro.url);
 
 /**
  * Faixa de marcas em movimento contínuo.
@@ -14,7 +17,7 @@ const lista = [...marcasNauticas];
 
 <section aria-labelledby="marcas-titulo" class="rule-t rule-b overflow-hidden bg-sand/55 py-14 lg:py-16">
   <h2 id="marcas-titulo" class="eyebrow wrap">
-    Estaleiros e marcas do mercado náutico
+    {t.parcerias.marcas}
   </h2>
 
   <div class="marquee mt-9 flex" data-marquee>

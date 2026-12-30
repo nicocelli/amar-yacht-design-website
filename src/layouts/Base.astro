@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { brand, contact, SITE_URL } from '../data/site';
+import { caminhoLimpo, contexto, idiomaPadrao, idiomas, infoIdioma, type Versoes } from '../i18n';
 
 interface Props {
   title: string;
@@ -8,17 +9,25 @@ interface Props {
   /** Caminho da imagem OG dentro de /public */
   ogImage?: string;
   noindex?: boolean;
+  /** Endereço desta página em cada idioma, para o Google ligar as traduções. */
+  versoes?: Versoes;
 }
 
 const {
   title,
   description,
-  ogImage = '/og.png',
+  ogImage,
   noindex = false,
+  versoes = {},
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE_URL).href;
-const ogUrl = new URL(ogImage, SITE_URL).href;
+const { t, idioma } = contexto(Astro.url);
+const info = infoIdioma[idioma];
+const absoluto = (caminho: string) => new URL(caminho, SITE_URL).href;
+const traducoes = idiomas.flatMap((l) => (versoes[l] ? [{ idioma: l, href: absoluto(versoes[l]) }] : []));
+
+const canonical = absoluto(caminhoLimpo(Astro.url));
+const ogUrl = absoluto(ogImage ?? (idioma === idiomaPadrao ? '/og.png' : `/og-${idioma}.png`));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -27,11 +36,11 @@ const jsonLd = {
   name: brand.name,
   alternateName: brand.shortName,
   url: SITE_URL,
-  description: `${brand.tagline} Estúdio de design especializado em interiores náuticos, projetos e refit de embarcações.`,
-  slogan: brand.ancora,
+  description: `${t.marca.tagline} ${t.seo.descricaoNegocio}`,
+  slogan: t.marca.ancora,
   image: ogUrl,
   telephone: contact.phoneHref,
-  areaServed: { '@type': 'Country', name: 'Brasil' },
+  areaServed: { '@type': 'Country', name: t.marca.pais },
   address: {
     '@type': 'PostalAddress',
     addressRegion: brand.region,
@@ -40,24 +49,14 @@ const jsonLd = {
   founder: {
     '@type': 'Person',
     name: brand.founder,
-    jobTitle: brand.role,
+    jobTitle: t.marca.papel,
   },
   sameAs: [contact.instagramUrl],
-  knowsAbout: [
-    'Design de interiores náuticos',
-    'Refit de embarcações',
-    'Layout e otimização de espaços a bordo',
-    'Marcenaria náutica',
-  ],
+  knowsAbout: t.seo.temas,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Serviços A·MAR Yacht Design',
-    itemListElement: [
-      'Projetos de interiores náuticos',
-      'Refit de embarcações',
-      'Layout e otimização de espaços',
-      'Consultoria de materiais e acabamentos',
-    ].map((n) => ({
+    name: t.seo.catalogo,
+    itemListElement: t.seo.ofertas.map((n) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: n },
     })),
@@ -66,13 +65,19 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={info.html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {traducoes.length > 1 && (
+      <>
+        {traducoes.map((v) => <link rel="alternate" hreflang={infoIdioma[v.idioma].html} href={v.href} />)}
+        <link rel="alternate" hreflang="x-default" href={absoluto(versoes.en ?? versoes.pt!)} />
+      </>
+    )}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -95,7 +100,8 @@ const jsonLd = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand.name} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={info.og} />
+    {traducoes.filter((v) => v.idioma !== idioma).map((v) => <meta property="og:locale:alternate" content={infoIdioma[v.idioma].og} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -123,7 +129,7 @@ const jsonLd = {
       href="#conteudo"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-ocean focus:px-6 focus:py-3 focus:text-limestone"
     >
-      Pular para o conteúdo
+      {t.nav.pular}
     </a>
 
     <slot />

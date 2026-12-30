@@ -1,29 +1,39 @@
 ---
 import SectionHead from '../SectionHead.astro';
-import { contact, tiposDeProjeto, brand } from '../../data/site';
+import { contact } from '../../data/site';
+import { contexto } from '../../i18n';
 
-const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-  'Olá! Vim pelo site da A·MAR e gostaria de conversar sobre um projeto.',
-)}`;
+const { t, idioma } = contexto(Astro.url);
+const telefone = idioma === 'pt' ? contact.phoneDisplay : contact.phoneDisplayIntl;
+
+const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.whatsappDireto)}`;
 ---
 
 <section id="contato" class="wrap py-section">
   <div class="grid gap-x-16 gap-y-16 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <SectionHead eyebrow="Contato" title="Vamos conversar sobre a sua embarcação." />
+      <SectionHead eyebrow={t.contato.chapeu} title={t.contato.titulo} />
 
       <p class="reveal mt-8 max-w-[42ch] text-graphite/85" style="--reveal-delay:100ms">
-        Conte um pouco sobre o barco e sobre como você o utiliza. Respondemos com os próximos
-        passos e o que é necessário para começar.
+        {t.contato.texto}
       </p>
 
     </div>
 
     <div class="reveal lg:col-span-6 lg:col-start-7">
-      <form id="briefing" class="space-y-8" novalidate>
+      <form
+        id="briefing"
+        class="space-y-8"
+        novalidate
+        data-saudacao={t.contato.msgSaudacao}
+        data-nome={t.contato.nome}
+        data-tipo={t.contato.tipo}
+        data-barco={t.contato.barco}
+        data-vive={t.contato.msgVive}
+      >
         <div class="grid gap-8 sm:grid-cols-2">
           <div class="flex flex-col">
-            <label for="f-nome" class="eyebrow">Nome *</label>
+            <label for="f-nome" class="eyebrow">{t.contato.nome} *</label>
             <input
               id="f-nome"
               name="nome"
@@ -31,47 +41,47 @@ const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
               required
               autocomplete="name"
               class="mt-3 border-b border-taupe/60 bg-transparent pb-3 font-display text-xl font-light text-ocean placeholder:text-ink-muted focus:border-ocean focus:outline-none"
-              placeholder="Como podemos te chamar"
+              placeholder={t.contato.nomeDica}
             />
           </div>
 
           <div class="flex flex-col">
-            <label for="f-barco" class="eyebrow">Embarcação</label>
+            <label for="f-barco" class="eyebrow">{t.contato.barco}</label>
             <input
               id="f-barco"
               name="barco"
               type="text"
               class="mt-3 border-b border-taupe/60 bg-transparent pb-3 font-display text-xl font-light text-ocean placeholder:text-ink-muted focus:border-ocean focus:outline-none"
-              placeholder="Modelo e tamanho"
+              placeholder={t.contato.barcoDica}
             />
           </div>
         </div>
 
         <div class="flex flex-col">
-          <label for="f-tipo" class="eyebrow">Tipo de projeto *</label>
+          <label for="f-tipo" class="eyebrow">{t.contato.tipo} *</label>
           <select
             id="f-tipo"
             name="tipo"
             required
             class="mt-3 appearance-none border-b border-taupe/60 bg-transparent pb-3 font-display text-xl font-light text-ocean focus:border-ocean focus:outline-none"
           >
-            <option value="">Selecione</option>
-            {tiposDeProjeto.map((t) => <option value={t}>{t}</option>)}
+            <option value="">{t.contato.selecione}</option>
+            {t.contato.tipos.map((tipo) => <option value={tipo}>{tipo}</option>)}
           </select>
         </div>
 
         <div class="flex flex-col">
-          <label for="f-msg" class="eyebrow">Como você vive o barco?</label>
+          <label for="f-msg" class="eyebrow">{t.contato.vive}</label>
           <textarea
             id="f-msg"
             name="mensagem"
             rows="3"
             class="mt-3 resize-y border-b border-taupe/60 bg-transparent pb-3 font-display text-xl leading-relaxed font-light text-ocean placeholder:text-ink-muted focus:border-ocean focus:outline-none"
-            placeholder="Finais de semana em família, viagens longas, receber amigos…"></textarea>
+            placeholder={t.contato.viveDica}></textarea>
         </div>
 
         <p id="briefing-erro" role="alert" hidden class="font-sans text-[0.8125rem] text-ocean">
-          Preencha o nome e o tipo de projeto para continuar.
+          {t.contato.erro}
         </p>
 
         <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
@@ -79,7 +89,7 @@ const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
             type="submit"
             class="group inline-flex items-center gap-3 rounded-full bg-ocean px-8 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.2em] text-limestone transition-colors duration-300 hover:bg-ocean-deep"
           >
-            Enviar pelo WhatsApp
+            {t.contato.enviar}
             <svg width="16" height="8" viewBox="0 0 16 8" fill="none" aria-hidden="true"
               class="transition-transform duration-300 group-hover:translate-x-1">
               <path d="M0 4h14M11 1l3 3-3 3" stroke="currentColor" stroke-width="1"></path>
@@ -100,7 +110,7 @@ const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
           rel="noopener noreferrer"
           class="font-display text-2xl font-light text-ocean underline decoration-taupe underline-offset-[6px] transition-colors [font-variant-numeric:lining-nums] hover:decoration-ocean"
         >
-          {contact.phoneDisplay}
+          {telefone}
         </a>
       </dd>
     </div>
@@ -122,7 +132,7 @@ const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
     {
       contact.email && (
         <div>
-          <dt class="eyebrow">E-mail</dt>
+          <dt class="eyebrow">{t.contato.email}</dt>
           <dd class="mt-3">
             <a
               href={`mailto:${contact.email}`}
@@ -136,9 +146,9 @@ const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
     }
 
     <div>
-      <dt class="eyebrow">Atendimento</dt>
+      <dt class="eyebrow">{t.contato.atendimento}</dt>
       <dd class="mt-3">
-        <span class="font-display text-2xl font-light text-ocean">{brand.location}</span>
+        <span class="font-display text-2xl font-light text-ocean">{t.marca.local}</span>
       </dd>
     </div>
   </dl>
@@ -166,18 +176,20 @@ const waDirect = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
       }
       erro.hidden = true;
 
+      // os rótulos vêm do HTML, já no idioma da página
+      const r = form.dataset;
       const linhas = [
-        'Olá, A·MAR! Vim pelo site.',
+        r.saudacao,
         '',
-        `Nome: ${nome}`,
-        `Tipo de projeto: ${tipo}`,
+        `${r.nome}: ${nome}`,
+        `${r.tipo}: ${tipo}`,
       ];
 
       const barco = get('barco');
-      if (barco) linhas.push(`Embarcação: ${barco}`);
+      if (barco) linhas.push(`${r.barco}: ${barco}`);
 
       const mensagem = get('mensagem');
-      if (mensagem) linhas.push('', `Como vivo o barco: ${mensagem}`);
+      if (mensagem) linhas.push('', `${r.vive}: ${mensagem}`);
 
       window.open(
         `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(linhas.join('\n'))}`,

@@ -1,0 +1,33 @@
+---
+/** Lista de idiomas do rodapé, com os nomes por extenso. */
+import { contexto, idiomas, infoIdioma, rotas, type Versoes } from '../i18n';
+
+interface Props {
+  versoes?: Versoes;
+}
+const { versoes = {} } = Astro.props;
+const { t, idioma } = contexto(Astro.url);
+---
+
+<nav aria-label={t.nav.idioma} class="mt-16">
+  <ul class="flex flex-wrap gap-x-7">
+    {
+      idiomas.map((l) => (
+        <li>
+          <a
+            href={versoes[l] ?? rotas.inicio(l)}
+            lang={infoIdioma[l].html}
+            hreflang={infoIdioma[l].html}
+            aria-current={l === idioma ? 'true' : undefined}
+            class:list={[
+              'block py-2.5 font-sans text-[0.8125rem] transition-colors duration-300 hover:text-limestone',
+              l === idioma ? 'text-limestone underline underline-offset-4' : 'text-limestone/65',
+            ]}
+          >
+            {infoIdioma[l].nome}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

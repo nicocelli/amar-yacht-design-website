@@ -3,34 +3,33 @@ import { Image } from 'astro:assets';
 import SectionHead from '../SectionHead.astro';
 import retrato from '../../assets/jessica-zancanella.jpg';
 import { brand } from '../../data/site';
+import { contexto } from '../../i18n';
+
+const { t } = contexto(Astro.url);
 ---
 
 <section id="sobre" class="wrap rule-t py-section">
   <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
-    <SectionHead eyebrow="Sobre a A·MAR" title="Transformar o jeito de viver a bordo." class="lg:col-span-5" />
+    <SectionHead eyebrow={t.sobre.chapeu} title={t.sobre.titulo} class="lg:col-span-5" />
 
     <div class="lg:col-span-7 lg:pt-2">
       <p class="lede reveal">
-        Somos um estúdio de design especializado em interiores náuticos, projetos e refit de
-        embarcações, com uma abordagem que combina estética, funcionalidade, conforto e escolhas
-        adequadas ao ambiente marítimo.
+        {t.sobre.abertura}
       </p>
 
       <div class="mt-10 grid gap-8 sm:grid-cols-2">
         <p class="reveal text-graphite/85" style="--reveal-delay:100ms">
-          Cada projeto é pensado de forma individual, considerando não apenas o espaço disponível,
-          mas também a forma como cada embarcação é vivida.
+          {t.sobre.p1}
         </p>
         <p class="reveal text-graphite/85" style="--reveal-delay:180ms">
-          Nosso objetivo é criar interiores que façam sentido para o proprietário, valorizem a
-          embarcação e tornem a experiência a bordo mais confortável, prática e memorável.
+          {t.sobre.p2}
         </p>
       </div>
 
       <figure class="reveal mt-14 flex flex-wrap items-center gap-x-5 gap-y-4 border-t border-taupe/40 pt-8">
         <Image
           src={retrato}
-          alt={`Retrato de ${brand.founder}`}
+          alt={`${t.sobre.retrato} ${brand.founder}`}
           widths={[64, 128, 192]}
           sizes="64px"
           loading="lazy"
@@ -40,7 +39,7 @@ import { brand } from '../../data/site';
 
         <figcaption class="flex flex-col">
           <span class="font-display text-2xl font-light text-ocean">{brand.founder}</span>
-          <span class="eyebrow mt-2">{brand.role} · {brand.location}</span>
+          <span class="eyebrow mt-2">{t.marca.papel} · {t.marca.local}</span>
         </figcaption>
       </figure>
     </div>

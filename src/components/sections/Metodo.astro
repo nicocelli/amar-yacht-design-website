@@ -1,6 +1,8 @@
 ---
 import SectionHead from '../SectionHead.astro';
-import { principios, usos } from '../../data/site';
+import { contexto } from '../../i18n';
+
+const { t } = contexto(Astro.url);
 
 /**
  * Método como leitura guiada pelo scroll.
@@ -16,14 +18,12 @@ import { principios, usos } from '../../data/site';
 const etapas = [
   {
     id: 'uso',
-    titulo: 'Entender o uso',
-    corpo:
-      'Antes de escolher materiais ou definir acabamentos, buscamos compreender como o proprietário utiliza sua embarcação.',
-    etiquetas: usos,
-    fecho:
-      'Cada forma de viver o barco exige decisões diferentes. Por isso, nossos projetos partem de três princípios.',
+    titulo: t.metodo.usoTitulo,
+    corpo: t.metodo.usoTexto,
+    etiquetas: t.metodo.usos,
+    fecho: t.metodo.usoFecho,
   },
-  ...principios.map((p) => ({
+  ...t.metodo.principios.map((p) => ({
     id: p.title.toLowerCase(),
     titulo: p.title,
     corpo: p.body,
@@ -39,8 +39,8 @@ const etapas = [
       <!-- Âncora fixa -->
       <div class="lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
         <SectionHead
-          eyebrow="Nossa forma de projetar"
-          title="Design que começa pela experiência."
+          eyebrow={t.metodo.chapeu}
+          title={t.metodo.titulo}
           titleClass="max-w-[20ch] lg:max-w-[14ch]"
         />
 
@@ -103,8 +103,7 @@ const etapas = [
     </div>
 
     <p class="lede reveal mt-20 max-w-[52ch] lg:mt-24">
-      Quando o projeto está bem resolvido, você sente antes de conseguir explicar. Talvez o
-      verdadeiro luxo esteja aí: em estar bem no espaço sem precisar pensar sobre ele.
+      {t.metodo.fecho}
     </p>
   </div>
 </section>

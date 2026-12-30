@@ -1,6 +1,7 @@
 ---
 import PilhaFotos from '../PilhaFotos.astro';
-import { brand, contact } from '../../data/site';
+import { contact } from '../../data/site';
+import { contexto } from '../../i18n';
 
 // PROVISÓRIAS: banco de imagens (licença Pexels, uso comercial livre, sem atribuição).
 // Trocar por fotografia própria da A·MAR. Ver src/assets/README.md.
@@ -9,19 +10,22 @@ import interior from '../../assets/hero-colecao-2-interior.jpg';
 import aerea from '../../assets/hero-colecao-3-aerea.jpg';
 import detalhe from '../../assets/hero-colecao-4-detalhe.jpg';
 
+const { t } = contexto(Astro.url);
+const { fotos } = t.hero;
+
 const colecao = [
   {
     src: entardecer,
     hora: 'noite' as const,
-    alt: 'Área de estar externa de um iate ao entardecer, com estofaria em tecido claro e vista para águas calmas.',
+    alt: fotos.entardecer,
   },
   {
     src: interior,
     hora: 'manha' as const,
-    alt: 'Interior de embarcação com almofadas em linho, marcenaria em madeira e vista para a marina.',
+    alt: fotos.interior,
   },
-  { src: aerea, alt: 'Vista aérea de um veleiro fundeado sobre água escura e calma.' },
-  { src: detalhe, hora: 'tarde' as const, alt: 'Detalhe de cabos náuticos sobre convés de teca em luz de fim de tarde.' },
+  { src: aerea, alt: fotos.aerea },
+  { src: detalhe, hora: 'tarde' as const, alt: fotos.detalhe },
 ];
 ---
 
@@ -47,17 +51,17 @@ const colecao = [
     <div class="flex flex-col gap-y-14 lg:flex-row lg:items-stretch lg:gap-x-14">
       <div class="lg:flex-1">
         <p class="hero-saudacao eyebrow mb-7">
-          <i aria-hidden="true"></i><span><span class="hero-saudacao-texto"></span><span class="hidden sm:inline"> · a luz a bordo muda com o dia</span></span>
+          <i aria-hidden="true"></i><span><span class="hero-saudacao-texto" data-manha={t.hero.manha} data-tarde={t.hero.tarde} data-noite={t.hero.noite}></span><span class="hidden sm:inline"> · {t.hero.luz}</span></span>
         </p>
         <h1
           class="display-lg reveal max-w-[15ch] text-[clamp(2.75rem,6.4vw,5.25rem)]"
           style="--reveal-delay:60ms"
         >
-          Seu barco pode ser o seu lugar favorito.
+          {t.marca.ancora}
         </h1>
 
         <p class="lede reveal mt-8 max-w-[34ch]" style="--reveal-delay:180ms">
-          Projetamos espaços a bordo que unem estética, funcionalidade e experiência.
+          {t.marca.tagline}
         </p>
 
         <div
@@ -68,7 +72,7 @@ const colecao = [
             href="#contato"
             class="group inline-flex items-center gap-3 rounded-full bg-ocean px-8 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.2em] text-limestone transition-colors duration-300 hover:bg-ocean-deep"
           >
-            Iniciar um projeto
+            {t.nav.iniciar}
             <svg
               width="16"
               height="8"
@@ -85,7 +89,7 @@ const colecao = [
             href="#interiores"
             class="font-sans text-[0.6875rem] uppercase tracking-[0.2em] text-ocean underline decoration-taupe underline-offset-[6px] transition-colors duration-300 hover:decoration-ocean"
           >
-            O que fazemos
+            {t.hero.oQueFazemos}
           </a>
         </div>
       </div>
@@ -98,7 +102,7 @@ const colecao = [
   </div>
 
   <div class="hero-rodape wrap relative z-10 hidden items-center justify-between border-t border-taupe/40 py-5 lg:flex">
-    <p class="eyebrow">{brand.location}</p>
+    <p class="eyebrow">{t.marca.local}</p>
     <a
       href={contact.instagramUrl}
       target="_blank"

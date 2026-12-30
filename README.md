@@ -3,7 +3,7 @@
 Site institucional da **A·MAR Yacht Design**, estúdio de design de interiores náuticos, refit e
 personalização de embarcações (Jessica Zancanella — Santa Catarina, Brasil).
 
-Página única em português, 100% estática, hospedada em **Cloudflare Workers**.
+Site em português, inglês, espanhol e italiano, 100% estático, hospedado em **Cloudflare Workers**.
 
 ## Stack
 
@@ -28,7 +28,8 @@ npm run preview    # serve o dist/
 
 ```
 src/
-  data/site.ts            Fonte única de verdade: contatos, serviços, refit, parceiros
+  i18n/                   Textos do site, um arquivo por idioma (pt, en, es, it)
+  data/site.ts            O que não se traduz: contatos, nome da marca, estaleiros
   styles/global.css       @font-face, tokens (@theme) e utilitários da marca
   layouts/Base.astro      <head>, SEO, JSON-LD, observer de scroll
   components/
@@ -37,14 +38,33 @@ src/
     PhotoSlot.astro       Slot de fotografia com placeholder da paleta
     Nav.astro / Footer.astro
     sections/             Hero, Sobre, Interiores, Refit, Metodo, Parcerias, Contato
-  pages/index.astro       A página
+  views/                  As páginas em si, iguais para todos os idiomas
+  pages/                  Só os endereços: português na raiz, os demais em pages/[lang]
   pages/404.astro
 public/fonts/             4 woff2 (latin + latin-ext) — ver "Tipografia"
 brand/                    Material original da marca (deck, moodboard, paleta)
 ```
 
-Todo o conteúdo editorial vem de `src/data/site.ts` — mudar um serviço, um item de refit ou o
-telefone é editar um array, não um componente.
+Todo o conteúdo editorial vem de `src/i18n` — mudar um serviço ou um item de refit é editar um
+texto, não um componente. Telefone, e-mail e Instagram ficam em `src/data/site.ts`.
+
+## Idiomas
+
+| Idioma | Endereço | Textos |
+|---|---|---|
+| Português (referência) | `/` | `src/i18n/pt.ts` |
+| Inglês (grafia americana) | `/en` | `src/i18n/en.ts` |
+| Espanhol | `/es` | `src/i18n/es.ts` |
+| Italiano | `/it` | `src/i18n/it.ts` |
+
+- Ao mudar um texto em `pt.ts`, mude também nos outros três. Texto novo que falte em algum
+  idioma faz o `npm run build` falhar; texto antigo que ficou desatualizado, não.
+- Artigos e projetos: a tradução tem o **mesmo nome de arquivo** do original, dentro da pasta do
+  idioma (`src/content/blog/en/refit-de-lancha.md`). Ver `docs/blog.md`.
+- O seletor fica na barra e no rodapé e leva à mesma página no outro idioma. Não há
+  redirecionamento automático: o visitante escolhe.
+- Cada página declara as traduções ao Google com `hreflang` (`Base.astro`).
+- Cada idioma tem sua imagem de compartilhamento: `public/og.png`, `og-en.png`, `og-es.png`, `og-it.png`.
 
 ## Identidade aplicada
 
@@ -202,7 +222,7 @@ A voz é **"nós"**, por fidelidade à apresentação. O feed usa primeira pesso
 
 **Frase-âncora:** "Seu barco pode ser o seu lugar favorito." Está na bio do Instagram e fecha
 o post de lançamento. É o fio condutor: abre a página, alimenta a meta description, o slogan
-do JSON-LD e a imagem de compartilhamento. Vive em `brand.ancora` (`src/data/site.ts`).
+do JSON-LD e a imagem de compartilhamento. Vive em `marca.ancora` (`src/i18n`).
 
 Princípios vindos da análise do feed, a manter em qualquer texto novo:
 
@@ -216,8 +236,8 @@ Princípios vindos da análise do feed, a manter em qualquer texto novo:
 
 `Parcerias` e `Marcas` (a esteira de estaleiros) estão desativadas por decisão da
 marca. Os componentes seguem no projeto: para reativar, descomente as duas
-chamadas em `src/pages/index.astro`, os dois imports no topo do arquivo e a
-entrada de Parcerias em `nav` (`src/data/site.ts`).
+chamadas em `src/views/Inicio.astro`, os dois imports no topo do arquivo e a
+entrada de Parcerias em `menu` (`src/i18n/index.ts`).
 
 ## Faixa de marcas (desativada)
 
@@ -239,7 +259,7 @@ Não há backend. O formulário monta uma mensagem já formatada e abre o **What
 canal real desse público no Brasil. Nada é armazenado no site, então não há LGPD a tratar
 nem endpoint para manter.
 
-Telefone, e-mail, Instagram e localização ficam em `src/data/site.ts` e alimentam a
+Telefone, e-mail e Instagram ficam em `src/data/site.ts` e alimentam a
 seção de contato e o rodapé.
 
 ## Deploy — Cloudflare
@@ -278,11 +298,11 @@ registro DNS é criado automaticamente no primeiro `wrangler deploy`.
 ### Antes de publicar
 
 - [ ] Substituir os `PhotoSlot` por fotografia real
-- [ ] Regerar `public/og.png` se a chamada principal mudar
+- [ ] Regerar `public/og*.png` se a chamada principal mudar
 
 ## Acessibilidade
 
-Idioma `pt-BR`, skip link, foco visível, `prefers-reduced-motion` respeitado (as revelações de
+Idioma declarado em cada página, skip link, foco visível, `prefers-reduced-motion` respeitado (as revelações de
 scroll são desligadas e o conteúdo nasce visível), menu mobile operável por teclado com `Esc`,
 e contraste de texto verificado — o taupe da paleta é usado só em filetes e bordas, nunca em
 texto, onde entra o `--color-ink-muted`.

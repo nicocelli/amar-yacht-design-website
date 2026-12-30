@@ -3,7 +3,9 @@ import SectionHead from '../SectionHead.astro';
 import PhotoSlot from '../PhotoSlot.astro';
 // PROVISÓRIA: banco de imagens (licença Pexels). Trocar por foto de obra da A·MAR.
 import detalheTeca from '../../assets/refit-detalhe-teca.jpg';
-import { refitItems } from '../../data/site';
+import { contexto } from '../../i18n';
+
+const { t } = contexto(Astro.url);
 ---
 
 <section id="refit" class="bg-ocean text-limestone">
@@ -11,20 +13,19 @@ import { refitItems } from '../../data/site';
     <div class="grid gap-x-16 gap-y-14 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <SectionHead
-          eyebrow="Refit"
-          title="Renovar sem perder a essência da embarcação."
+          eyebrow={t.nav.refit}
+          title={t.refit.titulo}
           tone="dark"
         />
 
         <p class="reveal mt-8 max-w-[44ch] text-limestone/85" style="--reveal-delay:100ms">
-          Muitas vezes o barco não ficou ruim. Ele deixou de acompanhar a forma como você vive
-          hoje. A A·MAR desenvolve desde reformas completas até intervenções pontuais.
+          {t.refit.texto}
         </p>
 
         <PhotoSlot
           class="reveal mt-10 aspect-[3/2] lg:mt-12"
           src={detalheTeca}
-          alt="Escada em teca vista de cima, com acabamento náutico em réguas claras."
+          alt={t.refit.fotoAlt}
           sizes="(min-width: 1024px) 38vw, 92vw"
         />
       </div>
@@ -32,7 +33,7 @@ import { refitItems } from '../../data/site';
       <div class="lg:col-span-6 lg:col-start-7">
         <ul class="grid">
           {
-            refitItems.map((item, i) => (
+            t.refit.itens.map((item, i) => (
               <li
                 class="reveal group flex items-baseline gap-5 border-b border-limestone/15 py-4 last:border-0"
                 style={`--reveal-delay:${Math.min(i, 6) * 60}ms`}
@@ -49,9 +50,7 @@ import { refitItems } from '../../data/site';
         </ul>
 
         <p class="reveal mt-10 max-w-[52ch] border-t border-limestone/20 pt-7 text-[0.9375rem] leading-relaxed text-limestone/80">
-          Cada intervenção é pensada considerando as características técnicas da embarcação e o
-          resultado desejado pelo proprietário. Por isso, antes de perguntar o que vamos trocar,
-          costumamos perguntar o que vale a pena manter.
+          {t.refit.fecho}
         </p>
       </div>
     </div>
